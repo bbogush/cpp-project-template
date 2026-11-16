@@ -295,8 +295,8 @@ shfmt -w script.sh
 |-- src/                      # Application sources and component libraries
 |   |-- main.cpp              # Application entry point
 |   |-- <component>/          # One library per component (.h, .cpp, CMakeLists.txt)
-|-- tests/                    # Google Test binaries, mirroring src/ components
-|-- benchmarks/               # Google Benchmark binaries, mirroring src/ components
+|-- tests/                    # Google Test unit tests
+|-- benchmarks/               # Google Benchmark targets
 |-- cmake/                    # CMake modules and development scripts
 |-- docker/                   # Dockerfile and helper scripts
 |-- .devcontainer/            # VS Code Dev Container configuration
