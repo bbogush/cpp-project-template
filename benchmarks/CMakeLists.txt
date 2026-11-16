@@ -30,8 +30,11 @@ endforeach()
 add_custom_target(
   benchmarks-report
   COMMAND "${CMAKE_COMMAND}" -E make_directory "${BENCHMARK_RESULTS_DIR}" ${_benchmark_run_commands}
-  DEPENDS ${PROJECT_BENCHMARK_EXECUTABLES}
   WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
   USES_TERMINAL
   COMMENT "Running all Google Benchmark targets"
   VERBATIM)
+
+if(PROJECT_BENCHMARK_EXECUTABLES)
+  add_dependencies(benchmarks-report ${PROJECT_BENCHMARK_EXECUTABLES})
+endif()
