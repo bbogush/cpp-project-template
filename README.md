@@ -18,7 +18,6 @@ prettier, shfmt)
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/) - for the development environment
-- CMake 3.25+ - only needed if building outside Docker
 
 ## Development environment
 
