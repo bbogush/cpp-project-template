@@ -9,7 +9,8 @@
   presets).
 - Run clang-tidy and fix reported issues (`clang-tidy` preset).
 - Run cppcheck and fix reported issues (`cppcheck` preset).
-- Run coverage and meet >= 90% line and function coverage on `src/` (`coverage-report` preset).
+- Run coverage and meet >= 90% line and function coverage on `src/` (`tests-coverage-report`
+  preset).
 
 ## Commits
 
