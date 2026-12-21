@@ -12,12 +12,16 @@
 #include <cstddef>
 #include <vector>
 
+// Google Benchmark requires this signature.
+// cppcheck-suppress constParameterCallback
 static void add_benchmark(benchmark::State &state)
 {
     const project::my_component::MyComponent component;
     int a = 1;
     int b = 2;
 
+    // The loop variable only drives the iterations, which is Google Benchmark's idiom.
+    // NOLINTNEXTLINE(clang-analyzer-deadcode.DeadStores)
     for (auto _ : state) {
         // Hide the operands from the optimizer so the call is not folded away
         benchmark::DoNotOptimize(a);
@@ -38,6 +42,8 @@ static void add_benchmark_p50_p99(benchmark::State &state)
     std::vector<std::chrono::nanoseconds::rep> samples;
     samples.reserve(static_cast<size_t>(state.max_iterations));
 
+    // The loop variable only drives the iterations, which is Google Benchmark's idiom.
+    // NOLINTNEXTLINE(clang-analyzer-deadcode.DeadStores)
     for (auto _ : state) {
         const auto start = std::chrono::steady_clock::now();
 

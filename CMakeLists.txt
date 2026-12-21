@@ -122,7 +122,7 @@ if(ENABLE_CLANG_TIDY)
       -DCLANG_TIDY_SOURCE_DIR=${CMAKE_SOURCE_DIR} -DCLANG_TIDY_JOBS=${CLANG_TIDY_JOBS} -P
       ${CMAKE_SOURCE_DIR}/cmake/clang_tidy.cmake
     WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
-    COMMENT "Running clang-tidy on src/"
+    COMMENT "Running clang-tidy"
     USES_TERMINAL VERBATIM)
 endif()
 
